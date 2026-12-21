@@ -20,7 +20,7 @@ export default function WorkPage() {
         accent="work"
         intro="Real projects you can click and try — websites, web apps and an automated test suite."
       >
-        <Bug id={4} size={26} className="relative ml-1 align-middle" />
+        <Bug id={4} size={26} className="relative" />
       </PageHeader>
 
       <Bento>

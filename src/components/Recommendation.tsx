@@ -34,7 +34,7 @@ export function Recommendation({ short = false, className = "" }: Recommendation
             href={recommendation.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-clay underline-offset-2 hover:underline"
+            className="font-semibold underline underline-offset-2 hover:text-clay-deep"
           >
             on LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
           </a>

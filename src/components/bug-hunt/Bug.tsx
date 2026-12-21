@@ -32,7 +32,7 @@ export function Bug({ id, className = "absolute", size = 24, spots }: BugProps) 
         </span>
       ) : (
         // Staggered so the bugs on a page don't all wiggle at the same moment
-        <span className="block animate-wiggle" style={{ animationDelay: `${id * 0.6}s` }}>
+        <span className="block animate-wiggle" style={{ animationDelay: `${id * 0.3}s` }}>
           <Ladybug size={size} spots={spots} />
         </span>
       )}

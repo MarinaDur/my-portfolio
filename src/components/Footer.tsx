@@ -10,7 +10,7 @@ export function Footer() {
         © {site.year} {site.name} · Built &amp; tested by me
       </span>
       <nav aria-label="Elsewhere" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Link href="/contact" className="font-bold text-clay hover:underline">
+        <Link href="/contact" className="font-bold text-clay-deep hover:underline">
           Let’s talk →
         </Link>
         {site.email && (
