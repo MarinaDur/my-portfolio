@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // The preview card shown when the site is shared (LinkedIn, WhatsApp, Slack…).
-export const alt = "Marina Durmishov — I build websites that look good and work even better.";
+export const alt = "Marina Durmishov — I build websites, automate the busywork, and test that it all works.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,11 +41,11 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", fontSize: 30, letterSpacing: "-0.03em" }}>
             marina<span style={{ color: "#2B1D16" }}>.</span>
           </div>
-          <div style={{ display: "flex", fontSize: 66, lineHeight: 1.02, letterSpacing: "-0.045em" }}>
-            I build websites that look good and work even better.
+          <div style={{ display: "flex", fontSize: 58, lineHeight: 1.02, letterSpacing: "-0.045em" }}>
+            I build websites, automate the busywork, and test that it all works.
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "#F4C6A6", letterSpacing: "-0.01em" }}>
-            Web developer &amp; QA engineer · marinadurmishov.com
+            Build · automate · test · marinadurmishov.com
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", width: 330, gap: 24 }}>

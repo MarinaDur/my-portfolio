@@ -7,7 +7,10 @@ type BaseProject = {
   description: string;
   stack: string;
   live?: string;
-  code: string;
+  /** Public source code; left out for projects whose code isn't public. */
+  code?: string;
+  /** Internal case-study page for this project. */
+  caseStudy?: string;
   color: TileColor;
   /** Shown as a large card at the top of the Work page. */
   featured?: boolean;
@@ -20,6 +23,19 @@ export type Project = BaseProject &
 const gh = site.github;
 
 export const projects: Project[] = [
+  {
+    kind: "image",
+    title: "MyBusyMindCo",
+    description:
+      "An online store for printable planners and budget spreadsheets — designed and built from scratch, with custom interactive features.",
+    stack: "WordPress · WooCommerce · Elementor · JavaScript",
+    image: "/projects/mybusymindco/home-desktop.png",
+    alt: "MyBusyMindCo store home page",
+    live: "https://mybusymindco.com/",
+    caseStudy: "/work/mybusymindco",
+    featured: true,
+    color: "sage",
+  },
   {
     kind: "report",
     title: "Store Test Suite",

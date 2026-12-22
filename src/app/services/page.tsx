@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "WordPress & WooCommerce sites, React websites and apps, and QA & test automation — hire me to build, to test, or both.",
+    "WordPress & WooCommerce sites, React websites and apps, automations and integrations, and QA & test automation — hire me to build, automate and test.",
 };
 
 const iconProps = {
@@ -51,6 +51,20 @@ const services = [
     ),
   },
   {
+    title: "Automation & integrations",
+    text: "Connect your shop, CRM and help desk so the busywork runs itself — including AI chat that answers customers and opens tickets.",
+    chips: ["n8n", "APIs & webhooks", "AI agents", "Zoho"],
+    color: "bg-pink",
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="6" cy="6" r="2.5" />
+        <circle cx="18" cy="18" r="2.5" />
+        <circle cx="18" cy="6" r="2.5" />
+        <path d="M8.5 6h7M6 8.5V14a4 4 0 0 0 4 4h5.5" />
+      </svg>
+    ),
+  },
+  {
     title: "QA & test automation",
     text: "Test plans, clear bug reports and automated end‑to‑end tests that run on every release.",
     chips: ["Playwright", "API testing", "CI", "ISTQB"],
@@ -72,19 +86,19 @@ export default function ServicesPage() {
       <PageHeader
         title="What I can"
         accent="do for you"
-        intro="Hire me to build, to test, or both — one person who knows where things break."
+        intro="Hire me to build, automate and test — one person who knows where things break."
       />
 
       <Bento>
         {services.map((service) => (
           <section
             key={service.title}
-            className={`tile col-span-2 gap-2.5 lg:col-span-4 lg:p-[clamp(24px,1.875vw,40px)] ${service.color}`}
+            className={`tile col-span-2 gap-2.5 md:col-span-1 lg:col-span-3 lg:p-[clamp(22px,1.6vw,36px)] ${service.color}`}
           >
-            <span className="flex size-13 items-center justify-center rounded-full bg-cream lg:mb-[clamp(24px,2.812vw,60px)] lg:size-[clamp(52px,3.75vw,72px)]">
+            <span className="flex size-13 items-center justify-center rounded-full bg-cream lg:mb-[clamp(20px,2.2vw,48px)] lg:size-[clamp(52px,3.75vw,72px)]">
               {service.icon}
             </span>
-            <h2 className="display mt-1.5 mb-0 text-[26px] leading-none lg:text-[clamp(28px,2.25vw,46px)]">
+            <h2 className="display mt-1.5 mb-0 text-[26px] leading-none lg:text-[clamp(24px,1.85vw,40px)]">
               {service.title}
             </h2>
             <p className="m-0 text-ink-2">{service.text}</p>

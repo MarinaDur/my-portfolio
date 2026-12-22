@@ -7,7 +7,7 @@ import { Bug } from "@/components/bug-hunt/Bug";
 import { WorkSlideshow } from "@/components/WorkSlideshow";
 import { projects } from "@/data/projects";
 
-const services = ["WordPress & WooCommerce", "React websites & apps", "QA & test automation"];
+const services = ["WordPress & WooCommerce", "React websites & apps", "Automation & integrations", "QA & test automation"];
 
 // Each check "runs" in turn, like a test suite passing.
 const checks = [
@@ -26,10 +26,10 @@ export default function HomePage() {
               <i className="block size-1.75 rounded-full bg-mint" />
               Available for freelance
             </span>
-            <p className="label">Hi, I’m Marina — web developer &amp; QA engineer</p>
+            <p className="label">Hi, I’m Marina — web developer, automation &amp; QA engineer</p>
           </div>
           <h1 className="display m-0 max-w-[15em] text-[34px] leading-[1.02] lg:text-[clamp(40px,3.281vw,68px)] lg:leading-[1.06]">
-            I build websites that look good and work even better.
+            I build websites, automate the busywork, and test that it all works.
           </h1>
           <div className="flex flex-wrap gap-2">
             <Link href="/work" className="pill bg-cream text-ink">
@@ -64,7 +64,7 @@ export default function HomePage() {
           <b className="display text-[60px] leading-[0.9] lg:text-[clamp(64px,5.812vw,120px)]">~4</b>
           <span className="display text-[22px] leading-none lg:text-[clamp(22px,1.688vw,34px)]">years</span>
           <p className="mt-1.5 mb-0 text-[13px] leading-tight font-semibold lg:text-[clamp(13px,0.9375vw,17px)]">
-            in software, eCommerce &amp; QA · ISTQB certified
+            in software, eCommerce &amp; QA · 900+ automated tests · ISTQB
           </p>
           <span className="mt-2.5 self-start rounded-full bg-cream px-2.5 py-1 text-[12.5px] font-bold">EN · HE · RU</span>
         </Link>

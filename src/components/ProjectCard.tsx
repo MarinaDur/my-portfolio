@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Project, TileColor } from "@/data/projects";
 
 const colors: Record<TileColor, string> = {
@@ -69,15 +70,22 @@ export function ProjectCard({ project }: { project: Project }) {
         </h2>
         <p className="mt-1 mb-0.5 text-[15px]">{project.description}</p>
         <small className="block text-[13px] font-semibold opacity-75">{project.stack}</small>
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.caseStudy && (
+            <Link href={project.caseStudy} className={linkClass}>
+              Case study →<span className="sr-only">: {project.title}</span>
+            </Link>
+          )}
           {project.live && (
             <a href={project.live} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              Try it live ↗<span className="sr-only"> (opens in a new tab)</span>
+              {project.caseStudy ? "Visit site" : "Try it live"} ↗<span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          <a href={project.code} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            Code<span className="sr-only"> for {project.title} (opens in a new tab)</span>
-          </a>
+          {project.code && (
+            <a href={project.code} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              Code<span className="sr-only"> for {project.title} (opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </div>
     </article>

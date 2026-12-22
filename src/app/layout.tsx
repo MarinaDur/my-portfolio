@@ -24,11 +24,11 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Web developer & QA engineer`,
+    default: `${site.name} — Web developer, automation & QA`,
     template: `%s · ${site.name}`,
   },
   description:
-    "I build websites that look good and work even better — WordPress & WooCommerce, React sites and apps, and QA & test automation.",
+    "I build websites, automate the busywork, and test that it all works — WordPress & WooCommerce, React, n8n automations and Playwright test automation.",
   openGraph: {
     siteName: site.name,
     type: "website",
