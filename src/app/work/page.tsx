@@ -9,6 +9,7 @@ import { Bug } from "@/components/bug-hunt/Bug";
 
 export const metadata: Metadata = {
   title: "Work",
+  alternates: { canonical: "/work" },
   description:
     "Real projects you can click and try — an online store, web apps, automations and an automated test suite.",
 };

@@ -27,9 +27,9 @@ export const projects: Project[] = [
     kind: "image",
     title: "MyBusyMindCo",
     description:
-      "An online store for printable planners and budget spreadsheets — designed and built from scratch, with custom interactive features.",
-    stack: "WordPress · WooCommerce · Elementor · JavaScript",
-    image: "/projects/mybusymindco/home-desktop.png",
+      "An online store for printable planners and budget spreadsheets — slide-out cart, step-by-step PayPal checkout, customer accounts and custom interactive features, built and tested from scratch.",
+    stack: "WordPress · WooCommerce · PHP plugin · JavaScript",
+    image: "/projects/mybusymindco/home-desktop.jpg",
     alt: "MyBusyMindCo store home page",
     live: "https://mybusymindco.com/",
     caseStudy: "/work/mybusymindco",
@@ -48,7 +48,8 @@ export const projects: Project[] = [
   {
     kind: "image",
     title: "Markdown Editor",
-    description: "Full‑stack editor with accounts, saved documents and live preview.",
+    description:
+      "Full‑stack editor with accounts, saved documents and live preview. Try it: sign up takes seconds, no email confirmation.",
     stack: "React · TypeScript · Node · MongoDB",
     image: "/projects/markdown-editor.jpg",
     alt: "Markdown editor",

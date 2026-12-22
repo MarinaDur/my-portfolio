@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState, type ComponentProps } from "react";
+import { useActionState, useEffect, useRef, type ComponentProps } from "react";
 import { sendContactMessage, type ContactField, type ContactState } from "./actions";
-import { NEEDS } from "./needs";
+import { ELAPSED, HONEYPOT, NEEDS } from "./needs";
 
 const inputClass =
   "w-full rounded-[14px] border-[1.5px] border-transparent bg-coal px-3.5 py-3.25 text-base leading-[1.45] text-light outline-none focus:border-pink-b aria-invalid:border-pink-b";
@@ -42,10 +42,20 @@ function Field({ label, name, state, multiline, className = "", ...props }: Fiel
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContactMessage, { status: "idle" });
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+
+  // Tell the server how long the visitor spent on the form, so instant bot submissions can be ignored.
+  const submit = (formData: FormData) => {
+    formData.set(ELAPSED, String(Date.now() - shownAt.current));
+    formAction(formData);
+  };
 
   return (
     // key: remount after each reply so defaultValue/defaultChecked pick up the echoed values
-    <form key={JSON.stringify(state)} action={formAction} className="flex flex-col gap-3">
+    <form key={JSON.stringify(state)} action={submit} className="flex flex-col gap-3">
       <fieldset className="m-0 border-0 p-0">
         <legend className="mb-2 p-0 text-[13px] font-semibold text-mist">I need help with</legend>
         <div className="flex flex-wrap gap-1.5">
@@ -84,11 +94,11 @@ export function ContactForm() {
 
       <Field label="About the project" name="message" state={state} multiline rows={3} required maxLength={5000} className="min-h-22.5 resize-y" />
 
-      {/* Honeypot — hidden from people and screen readers */}
+      {/* Honeypot — hidden from people and screen readers. Named so browsers won't autofill it (they do fill "company"). */}
       <div aria-hidden="true" className="sr-only">
         <label>
-          Company
-          <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          Leave this field empty
+          <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 

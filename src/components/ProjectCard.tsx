@@ -45,6 +45,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : (
         <div
+          role="figure"
           aria-label="Playwright test report"
           className={`aspect-[2/1] overflow-hidden rounded-2xl bg-[#1e1410] p-3.5 font-mono text-xs leading-[1.85] ${
             project.featured ? "lg:p-[clamp(16px,1.6vw,32px)] lg:text-[clamp(13px,1.05vw,20px)]" : "lg:text-[clamp(12px,0.75vw,15px)]"

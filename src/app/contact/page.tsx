@@ -9,18 +9,9 @@ import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
+  alternates: { canonical: "/contact" },
   description: "Have a project? Tell me a little about it — I reply within 24 hours with questions and a clear next step.",
 };
-
-function EmailTile({ className, children }: { className: string; children: React.ReactNode }) {
-  return site.email ? (
-    <a href={`mailto:${site.email}`} className={className}>
-      {children}
-    </a>
-  ) : (
-    <div className={className}>{children}</div>
-  );
-}
 
 export default function ContactPage() {
   return (
@@ -28,22 +19,13 @@ export default function ContactPage() {
       <PageHeader title="Let’s" accent="talk" />
 
       <Bento>
-        <section className="tile col-span-2 gap-3 bg-ink p-5.5 text-light lg:col-span-7 lg:col-start-1 lg:row-span-3 lg:p-[clamp(28px,2.438vw,48px)]">
+        <section className="tile col-span-2 gap-3 bg-ink p-5.5 text-light lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:p-[clamp(28px,2.438vw,48px)]">
           <h2 className="display m-0 text-[34px] leading-[0.98] lg:text-[clamp(40px,3.562vw,72px)]">
             Have a project? <span className="text-pink-b">Let’s make it work.</span>
           </h2>
           <p className="m-0 text-mist">Tell me a little about it — I’ll reply within 24 hours with questions and a clear next step.</p>
           <ContactForm />
         </section>
-
-        <EmailTile className="tile col-span-2 gap-2 bg-clay text-light lg:col-span-5 lg:col-start-8 lg:min-h-[clamp(180px,13.12vw,260px)] lg:justify-between">
-          <p className="label">Or email me directly</p>
-          <div className="flex items-center justify-between gap-3">
-            {/* TODO: placeholder until the new email address is set in src/data/site.ts */}
-            <b className="display text-[22px] wrap-break-word lg:text-[clamp(24px,2.062vw,42px)]">{site.email ?? "[YOUR EMAIL]"}</b>
-            <Arrow />
-          </div>
-        </EmailTile>
 
         <a
           href={site.linkedin}

@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Services",
+  alternates: { canonical: "/services" },
   description:
     "WordPress & WooCommerce sites, React websites and apps, automations and integrations, and QA & test automation — hire me to build, automate and test.",
 };

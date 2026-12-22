@@ -9,6 +9,7 @@ import { Bug } from "@/components/bug-hunt/Bug";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description:
     "From testing a live online store to building websites, business automations and AI integrations — a web developer and ISTQB-certified QA engineer who thinks like a tester while building.",
 };

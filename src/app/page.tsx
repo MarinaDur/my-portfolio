@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
@@ -6,6 +7,34 @@ import { Page } from "@/components/Page";
 import { Bug } from "@/components/bug-hunt/Bug";
 import { WorkSlideshow } from "@/components/WorkSlideshow";
 import { projects } from "@/data/projects";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Structured data so search engines (and AI search) know who this site is about.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/marina.jpg`,
+  jobTitle: "Web developer, automation & QA engineer",
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: [
+    "WordPress",
+    "WooCommerce",
+    "React",
+    "TypeScript",
+    "n8n",
+    "Workflow automation",
+    "AI agents",
+    "Playwright",
+    "Test automation",
+  ],
+  hasCredential: { "@type": "EducationalOccupationalCredential", name: "ISTQB Certified Tester" },
+};
 
 const services = ["WordPress & WooCommerce", "React websites & apps", "Automation & integrations", "QA & test automation"];
 
@@ -19,6 +48,11 @@ const checks = [
 export default function HomePage() {
   return (
     <Page>
+      <script
+        type="application/ld+json"
+        // Escape "<" so the JSON can't close the script tag (per the Next.js JSON-LD guide).
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       <Bento className="lg:auto-rows-[clamp(160px,12vw,240px)]">
         <section className="tile tilt col-span-2 justify-center gap-5 bg-clay p-5.5 text-light lg:col-span-7 lg:row-span-2 lg:gap-[clamp(22px,2.062vw,36px)] lg:px-[clamp(32px,3vw,60px)] lg:py-[clamp(32px,2.812vw,56px)]">
           <div className="flex flex-col items-start gap-3">
@@ -51,7 +85,9 @@ export default function HomePage() {
             alt="Marina Durmishov, smiling, sitting by the plants at home"
             fill
             preload
-            sizes="(min-width: 900px) 25vw, 50vw"
+            quality={90}
+            // The tile is taller than the photo, so it's cropped to fill the height and shows wider than its column.
+            sizes="(min-width: 900px) 30vw, 70vw"
             className="object-cover object-[50%_22%] transition-transform duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-105"
           />
           <span className="relative mt-auto flex items-center justify-between gap-3 self-stretch rounded-full bg-cream py-1.25 pr-1.25 pl-4">
