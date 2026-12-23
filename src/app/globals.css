@@ -143,8 +143,12 @@
   .arrow {
     @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-cream font-extrabold text-ink transition-transform duration-400 ease-[cubic-bezier(0.3,1.6,0.5,1)];
   }
-  a:hover .arrow {
+  :is(a, button):hover .arrow {
     transform: rotate(-45deg);
+  }
+  /* A back arrow turns the other way, so it points up-left. */
+  :is(a, button):hover .arrow-back {
+    transform: rotate(45deg);
   }
 }
 

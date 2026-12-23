@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, type ComponentProps } from "react";
+import { LinkArrow } from "@/components/Arrow";
 import { sendContactMessage, type ContactField, type ContactState } from "./actions";
 import { ELAPSED, HONEYPOT, NEEDS } from "./needs";
 
@@ -102,8 +103,14 @@ export function ContactForm() {
         </label>
       </div>
 
-      <button type="submit" disabled={pending} className="pill bg-pink-b text-ink disabled:cursor-wait disabled:opacity-70">
-        {pending ? "Sending…" : "Send message →"}
+      <button type="submit" disabled={pending} className="pill bg-pink-b text-ink not-disabled:pr-2 disabled:cursor-wait disabled:opacity-70">
+        {pending ? (
+          "Sending…"
+        ) : (
+          <>
+            Send message <LinkArrow />
+          </>
+        )}
       </button>
 
       {/* Stays in the DOM so screen readers announce the reply; takes no space while empty */}

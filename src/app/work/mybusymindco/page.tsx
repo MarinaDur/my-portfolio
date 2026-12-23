@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LinkArrow } from "@/components/Arrow";
 import { Bento } from "@/components/Bento";
 import { CtaTile } from "@/components/CtaTile";
 import { Page } from "@/components/Page";
@@ -17,13 +18,12 @@ export const metadata: Metadata = {
 };
 
 const facts = [
+  ["Project type", "Self-initiated eCommerce project"],
   ["Role", "Design, development & testing"],
-  ["Platform", "WordPress + WooCommerce"],
-  ["Theme", "Kadence + my own child theme"],
-  ["Custom code", "My own plugin, custom HTML/JS widgets"],
-  ["Payments", "PayPal (test mode)"],
-  ["Email", "MailerLite + branded order emails"],
-  ["Built with", "Claude Code (AI-assisted)"],
+  ["Platform", "WordPress & WooCommerce"],
+  ["Technologies", "PHP, JavaScript, HTML, CSS"],
+  ["Custom development", "Child theme, plugin & interactive components"],
+  ["Integrations", "PayPal Sandbox, MailerLite"],
 ];
 
 const brief = [
@@ -62,7 +62,7 @@ const phones = [
 ];
 
 const fullSizeLink =
-  "shrink-0 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[12.5px] font-bold whitespace-nowrap text-ink transition-colors hover:bg-cream";
+  "inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-ink py-0.5 pr-0.5 pl-2.5 text-[12.5px] font-bold whitespace-nowrap text-ink transition-colors hover:bg-cream";
 
 type ShotProps = {
   src: string;
@@ -89,7 +89,7 @@ function Shot({ src, alt, caption, aspect, sizes, className = "", preload, stret
       <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 text-[14px] font-semibold text-ink-2 lg:text-[clamp(14px,0.95vw,17px)]">
         {caption}
         <a href={src} target="_blank" rel="noopener noreferrer" className={fullSizeLink}>
-          Full size ↗<span className="sr-only"> screenshot (opens in a new tab)</span>
+          Full size <LinkArrow glyph="↗" /><span className="sr-only"> screenshot (opens in a new tab)</span>
         </a>
       </figcaption>
     </figure>
@@ -117,8 +117,8 @@ function Checklist({ items }: { items: string[][] }) {
 export default function MyBusyMindCoPage() {
   return (
     <Page>
-      <Link href="/work" className="mb-1 inline-block text-[14px] font-semibold text-clay-deep hover:underline">
-        ← All work
+      <Link href="/work" className="mb-1 inline-flex items-center gap-2 text-[14px] font-semibold text-clay-deep hover:underline">
+        <LinkArrow glyph="←" className="bg-clay-deep text-cream" /> All work
       </Link>
       <PageHeader
         title="MyBusyMindCo"
@@ -148,8 +148,8 @@ export default function MyBusyMindCoPage() {
               </div>
             ))}
           </dl>
-          <a href={LIVE} target="_blank" rel="noopener noreferrer" className="pill self-start bg-cream text-ink">
-            Visit the live site ↗<span className="sr-only"> (opens in a new tab)</span>
+          <a href={LIVE} target="_blank" rel="noopener noreferrer" className="pill self-start bg-cream pr-2 text-ink">
+            Visit the live site <LinkArrow glyph="↗" /><span className="sr-only"> (opens in a new tab)</span>
           </a>
         </section>
 
@@ -166,8 +166,8 @@ export default function MyBusyMindCoPage() {
             ))}
           </ul>
           <p className="mt-auto mb-0 rounded-2xl bg-mustard/45 p-3.5 text-[14px] leading-snug lg:text-[clamp(14px,0.95vw,17px)]">
-            <b>A portfolio demo.</b> Checkout works end to end in PayPal’s test mode, and the products themselves sell on
-            Etsy.
+            <b>A store for my own product brand.</b> The site is live and public. Checkout runs end to end in PayPal
+            Sandbox, and the products are for sale on Etsy.
           </p>
         </section>
 
@@ -238,7 +238,7 @@ export default function MyBusyMindCoPage() {
               <li key={phone.src} className="flex w-[68%] shrink-0 snap-center flex-col gap-2.5 sm:w-[42%] lg:w-auto">
                 <div className="rounded-[34px] bg-ink p-1.5 shadow-[0_10px_30px_-12px_rgba(43,29,22,0.45)]">
                   <div
-                    className="relative aspect-[390/844] overflow-x-hidden overflow-y-auto overscroll-contain rounded-[28px] bg-cream [scrollbar-width:thin] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-clay"
+                    className="relative aspect-[390/844] overflow-x-hidden overflow-y-auto overscroll-contain rounded-[28px] bg-cream scrollbar-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-clay"
                     {...(phone.scroll ? { tabIndex: 0, role: "region", "aria-label": `${phone.caption} (scrollable)` } : {})}
                   >
                     <Image
@@ -255,7 +255,7 @@ export default function MyBusyMindCoPage() {
                 <div className="flex items-center justify-between gap-2 px-1">
                   <span className="text-[14px] font-semibold text-ink-2 lg:text-[clamp(14px,0.95vw,17px)]">{phone.caption}</span>
                   <a href={img(phone.src)} target="_blank" rel="noopener noreferrer" className={fullSizeLink}>
-                    Full size ↗<span className="sr-only"> screenshot (opens in a new tab)</span>
+                    Full size <LinkArrow glyph="↗" /><span className="sr-only"> screenshot (opens in a new tab)</span>
                   </a>
                 </div>
               </li>

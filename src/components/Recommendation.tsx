@@ -1,4 +1,5 @@
 import { recommendation } from "@/data/testimonials";
+import { LinkArrow } from "./Arrow";
 
 type RecommendationProps = {
   /** Short pull quote (contact page) instead of the full excerpt. */
@@ -34,9 +35,9 @@ export function Recommendation({ short = false, className = "" }: Recommendation
             href={recommendation.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline underline-offset-2 hover:text-clay-deep"
+            className="inline-flex items-center gap-1.5 font-semibold underline underline-offset-2 hover:text-clay-deep"
           >
-            on LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
+            on LinkedIn <LinkArrow glyph="↗" /><span className="sr-only"> (opens in a new tab)</span>
           </a>
         </span>
       </figcaption>
