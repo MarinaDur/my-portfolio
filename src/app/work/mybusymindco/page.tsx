@@ -62,7 +62,7 @@ const phones = [
 ];
 
 const fullSizeLink =
-  "shrink-0 rounded-full border-[1.5px] border-current px-2.5 py-0.5 text-[12.5px] font-bold whitespace-nowrap opacity-80 hover:opacity-100";
+  "shrink-0 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[12.5px] font-bold whitespace-nowrap text-ink transition-colors hover:bg-cream";
 
 type ShotProps = {
   src: string;
