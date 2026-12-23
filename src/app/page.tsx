@@ -177,7 +177,7 @@ export default function HomePage() {
           </ul>
 
           <p className="mt-auto mb-0 animate-line-in font-mono text-[12.5px] leading-normal text-peach [animation-delay:1.7s] lg:text-[clamp(11.5px,0.75vw,15px)]">
-            psst… 5 bugs are hiding on this site. Can you catch them all?
+            psst… 5 little bugs are hiding on this site. Can you spot them all?
           </p>
         </section>
       </Bento>

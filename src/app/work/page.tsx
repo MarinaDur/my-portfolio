@@ -34,7 +34,8 @@ const atWork = [
   },
 ];
 
-const featured = projects.filter((p) => p.featured);
+// The lead project comes first, then the "At work" tile, then the rest of the featured projects.
+const [lead, ...featured] = projects.filter((p) => p.featured);
 const earlier = projects.filter((p) => !p.featured);
 
 export default function WorkPage() {
@@ -49,9 +50,7 @@ export default function WorkPage() {
       </PageHeader>
 
       <Bento>
-        {featured.map((project) => (
-          <ProjectCard key={project.title} project={project} />
-        ))}
+        <ProjectCard project={lead} />
 
         <section className="tile col-span-2 gap-4 bg-ink text-light lg:col-span-6 lg:p-[clamp(20px,1.875vw,36px)]">
           <div>
@@ -71,6 +70,10 @@ export default function WorkPage() {
             ))}
           </ul>
         </section>
+
+        {featured.map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
 
         <h2 className="label col-span-2 mt-4 lg:col-span-12">Earlier builds</h2>
 

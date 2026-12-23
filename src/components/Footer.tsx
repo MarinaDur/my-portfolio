@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { LinkArrow } from "./Arrow";
 
 const linkClass = "font-semibold hover:text-ink hover:underline";
 
@@ -10,8 +11,8 @@ export function Footer() {
         © {site.year} {site.name} · Built &amp; tested by me
       </span>
       <nav aria-label="Elsewhere" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Link href="/contact" className="font-bold text-clay-deep hover:underline">
-          Let’s talk →
+        <Link href="/contact" className="inline-flex items-center gap-1.5 font-bold text-clay-deep hover:underline">
+          Let’s talk <LinkArrow className="bg-clay-deep text-cream" />
         </Link>
         {site.email && (
           <a href={`mailto:${site.email}`} className={linkClass}>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
-import { Arrow } from "./Arrow";
+import { Arrow, LinkArrow } from "./Arrow";
 import { Logo } from "./Logo";
 
 const items = [
@@ -26,7 +26,8 @@ const items = [
   },
 ];
 
-const pillClass = "inline-flex min-h-11 items-center rounded-full bg-cream px-4.5 text-sm font-bold";
+// Badge end of the pill gets less padding, so the arrow sits close to the edge like the home page's pills.
+const pillClass = "inline-flex min-h-11 items-center gap-2 rounded-full bg-cream text-sm font-bold";
 
 /**
  * Full-screen phone menu. A native modal <dialog> keeps keyboard focus inside the menu,
@@ -83,14 +84,14 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
       </nav>
 
       <div className="mt-auto flex flex-wrap gap-2 pt-4">
-        <Link href="/" onNavigate={onClose} className={pillClass}>
-          ← Home
+        <Link href="/" onNavigate={onClose} className={`${pillClass} pr-4.5 pl-2`}>
+          <LinkArrow glyph="←" /> Home
         </Link>
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={pillClass}>
-          LinkedIn ↗
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={`${pillClass} pr-2 pl-4.5`}>
+          LinkedIn <LinkArrow glyph="↗" />
         </a>
-        <a href={site.github} target="_blank" rel="noopener noreferrer" className={pillClass}>
-          GitHub ↗
+        <a href={site.github} target="_blank" rel="noopener noreferrer" className={`${pillClass} pr-2 pl-4.5`}>
+          GitHub <LinkArrow glyph="↗" />
         </a>
       </div>
     </dialog>

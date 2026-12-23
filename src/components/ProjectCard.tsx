@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project, TileColor } from "@/data/projects";
+import { LinkArrow } from "./Arrow";
 
 const colors: Record<TileColor, string> = {
   peach: "bg-peach",
@@ -22,9 +23,10 @@ const reportRuns = [
 
 export function ProjectCard({ project }: { project: Project }) {
   const dark = project.color === "ink";
-  const linkClass = `inline-flex min-h-11 items-center rounded-full border-[1.5px] px-4.5 text-sm font-bold ${
+  const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-4.5 text-sm font-bold has-[.arrow]:pr-2 ${
     dark ? "border-sand bg-transparent text-sand" : "border-ink bg-cream text-ink"
   }`;
+  const badgeClass = dark ? "bg-sand text-ink" : "bg-ink text-cream";
 
   return (
     <article
@@ -74,12 +76,12 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="mt-3 flex flex-wrap gap-2">
           {project.caseStudy && (
             <Link href={project.caseStudy} className={linkClass}>
-              Case study →<span className="sr-only">: {project.title}</span>
+              Case study <LinkArrow className={badgeClass} /><span className="sr-only">: {project.title}</span>
             </Link>
           )}
           {project.live && (
             <a href={project.live} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              {project.caseStudy ? "Visit site" : "Try it live"} ↗<span className="sr-only"> (opens in a new tab)</span>
+              {project.caseStudy ? "Visit site" : "Try it live"} <LinkArrow glyph="↗" className={badgeClass} /><span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
           {project.code && (
